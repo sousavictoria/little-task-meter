@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Check, Pencil, Trash2, X, Plus } from "lucide-react";
+import { Check, Pencil, Trash2, X, Plus, Cloud } from "lucide-react";
 import { STORAGE_KEY, filterTasks, getStats, parseTasks, type Filter, type Task } from "../lib/tasks";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Caderno — Gerenciador de tarefas" },
+      { title: "Cloud Computing — Gerenciador de tarefas" },
       { name: "description", content: "Adicione, conclua, edite e exclua suas tarefas. Tudo salvo no seu navegador." },
-      { property: "og:title", content: "Caderno — Gerenciador de tarefas" },
+      { property: "og:title", content: "Cloud Computing — Gerenciador de tarefas" },
       { property: "og:description", content: "Organize suas tarefas de forma simples, salvas no seu navegador." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -60,11 +60,16 @@ function Index() {
   return (
     <main className="min-h-screen bg-background px-4 py-10 sm:py-16">
       <div className="mx-auto max-w-2xl">
-        <header className="mb-8">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            {new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}
-          </p>
-          <h1 className="mt-2 font-display text-5xl font-semibold text-foreground sm:text-6xl">Caderno</h1>
+        <header className="mb-8 flex items-center gap-4">
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm sm:size-14" aria-hidden>
+            <Cloud className="size-6 sm:size-7" strokeWidth={2.2} />
+          </div>
+          <div className="min-w-0">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl">Cloud Computing</h1>
+            <p className="mt-1 truncate font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted-foreground">
+              {new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}
+            </p>
+          </div>
         </header>
 
         <section className="grid grid-cols-3 gap-3" aria-label="Indicadores">
@@ -76,7 +81,8 @@ function Index() {
           <div className="h-full bg-success transition-all duration-500" style={{ width: `${stats.percent}%` }} />
         </div>
 
-        <form onSubmit={add} className="mt-8 flex gap-2">
+        <div className="mt-8 rounded-xl border border-border bg-card p-3 shadow-xs">
+        <form onSubmit={add} className="flex gap-2">
           <label htmlFor="new-task" className="sr-only">Nova tarefa</label>
           <input
             id="new-task"
@@ -108,6 +114,7 @@ function Index() {
               {f.label}
             </button>
           ))}
+        </div>
         </div>
 
         <ul className="mt-4 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
